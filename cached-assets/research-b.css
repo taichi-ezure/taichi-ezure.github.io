@@ -1,0 +1,96 @@
+/* 研究者HP デザインB（深緑ラボ型）共通CSS — 2026-12-02 試作 */
+:root{
+  --green:#17643d; --green-deep:#0b3d23; --green-ink:#082e1a;
+  --bg:#f4f7f4; --card:#ffffff; --ink:#1c2420; --muted:#5c6a61;
+  --line:#dce5dd; --gold:#c9a227;
+  --sans:"Yu Gothic","Hiragino Kaku Gothic ProN","Noto Sans CJK JP",Arial,sans-serif;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.8;overflow-wrap:anywhere}
+.wrap{width:min(1120px,calc(100% - 64px));margin-inline:auto}
+a{color:var(--green);text-underline-offset:4px}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;top:-80px;left:16px;background:#fff;color:var(--green-deep);padding:8px 16px;z-index:10;border-radius:8px}
+.skip:focus{top:12px}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* dark band: header + hero / page title */
+.topband{background:linear-gradient(135deg,var(--green-ink) 0%,var(--green-deep) 55%,var(--green) 130%);color:#fff}
+.head-in{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:18px;letter-spacing:.1em}
+.brand small{display:block;font-size:10px;letter-spacing:.34em;color:#bcd8c6;font-weight:500}
+.switch{color:#fff;text-decoration:none;font-size:12px;letter-spacing:.1em;border:1px solid #ffffff66;border-radius:999px;padding:8px 18px;min-height:38px;display:inline-flex;align-items:center}
+nav.main{padding:0 0 24px}
+nav.main ul{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+nav.main a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;background:#ffffff14;border:1px solid #ffffff2e;color:#eaf3ec;text-decoration:none;font-size:14px;font-weight:600}
+nav.main a span{font-size:10px;letter-spacing:.16em;color:#a9c8b4;font-weight:400}
+nav.main a[aria-current="page"]{background:#fff;color:var(--green-deep);border-color:#fff}
+nav.main a[aria-current="page"] span{color:var(--green)}
+/* hero (top page) */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:56px;align-items:center;padding:16px 0 72px}
+.hero .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;color:#cfe5d6;font-weight:700;margin:0 0 20px}
+.hero .kicker::before{content:"";width:32px;height:2px;background:var(--gold)}
+.hero h1{font-size:64px;line-height:1.2;letter-spacing:.06em;margin:0;font-weight:700}
+.hero .en{font-size:14px;letter-spacing:.44em;color:#a9c8b4;margin:16px 0 0}
+.hero .lead{margin:28px 0 0;font-size:18px;color:#eaf3ec;max-width:30em}
+.hero figure{margin:0;background:#ffffff12;border:1px solid #ffffff2e;border-radius:var(--radius);padding:12px}
+.hero img{display:block;width:100%;height:auto;border-radius:12px}
+.hero figcaption{font-size:12px;color:#bcd8c6;padding:10px 4px 2px;letter-spacing:.06em}
+/* page title (sub pages) */
+.pagetitle{padding:8px 0 56px}
+.pagetitle .kicker{display:inline-flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.28em;color:#cfe5d6;font-weight:700;margin:0 0 16px}
+.pagetitle .kicker::before{content:"";width:32px;height:2px;background:var(--gold)}
+.pagetitle h1{font-size:44px;line-height:1.3;letter-spacing:.08em;margin:0;font-weight:700}
+/* content */
+main{padding:64px 0 8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:36px 40px;box-shadow:0 12px 32px -24px #0b3d2355;margin-bottom:24px}
+.card h2{display:flex;align-items:baseline;gap:14px;font-size:26px;margin:0 0 18px;letter-spacing:.06em}
+.card h2 .en{font-size:11px;letter-spacing:.28em;color:var(--green);font-weight:700}
+.card p{margin:0 0 12px;max-width:44em}
+.card p:last-child{margin-bottom:0}
+.card.news{border-top:6px solid var(--gold)}
+.tag{display:inline-block;background:#17643d14;color:var(--green-deep);border:1px solid #17643d33;font-size:11px;letter-spacing:.2em;font-weight:700;border-radius:999px;padding:4px 14px;margin-bottom:16px}
+/* achievements */
+.ach{list-style:none;margin:0;padding:0}
+.ach li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:28px;padding:24px 0;border-bottom:1px solid var(--line)}
+.ach li:first-child{padding-top:8px}
+.ach li:last-child{border-bottom:0;padding-bottom:8px}
+.ach .year{font-size:24px;font-weight:700;color:var(--green);line-height:1.35}
+.ach .kind{display:inline-block;font-size:11px;letter-spacing:.18em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.ach p{margin:0;max-width:46em}
+/* profile */
+.profile-grid{display:grid;grid-template-columns:290px minmax(0,1fr);gap:40px;align-items:start}
+.profile-grid figure{margin:0;background:#f4f7f4;border:1px solid var(--line);border-radius:var(--radius);padding:12px}
+.profile-grid img{display:block;width:100%;height:auto;border-radius:12px}
+.profile-grid figcaption{font-size:12px;color:var(--muted);padding:10px 4px 2px;letter-spacing:.06em}
+.profile-grid .field{font-size:20px;font-weight:700;margin:0 0 16px}
+.btnlink{display:inline-flex;align-items:center;min-height:44px;padding:8px 22px;border-radius:999px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:14px;letter-spacing:.08em;margin-top:8px}
+/* placeholder pages */
+.soon{border:1.5px dashed #17643d55;background:#ffffff;border-radius:var(--radius);padding:56px 40px;text-align:center;margin-bottom:24px}
+.soon .tag{margin-bottom:12px}
+.soon p{margin:0;color:var(--muted);font-size:20px;letter-spacing:.2em}
+/* contact */
+.contact-list{display:grid;gap:24px;margin-bottom:24px}
+.contact-item{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 40px;box-shadow:0 12px 32px -24px #0b3d2355}
+.contact-item h2{font-size:13px;letter-spacing:.24em;color:var(--green);margin:0 0 8px}
+.contact-item p{margin:0;font-size:18px}
+/* footer */
+footer{padding:16px 0 44px}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;font-size:12px;color:var(--muted);letter-spacing:.08em;border-top:1px solid var(--line);padding-top:24px}
+footer a{min-height:32px;display:inline-flex;align-items:center}
+@media (max-width:680px){
+  .wrap{width:calc(100% - 40px)}
+  .hero{grid-template-columns:1fr;gap:36px;padding-bottom:48px}
+  .hero h1{font-size:44px}
+  .hero figure{max-width:240px}
+  .pagetitle{padding-bottom:40px}
+  .pagetitle h1{font-size:34px}
+  .grid{grid-template-columns:1fr}
+  .card{padding:28px 24px}
+  .ach li{grid-template-columns:1fr;gap:6px}
+  .profile-grid{grid-template-columns:1fr}
+  .profile-grid figure{max-width:240px}
+  .contact-item{padding:24px}
+  main{padding-top:40px}
+}
