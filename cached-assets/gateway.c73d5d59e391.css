@@ -23,7 +23,7 @@ h1, h2, p { margin-top: 0; }
 .doorways { display: grid; grid-template-columns: 1fr 1fr; border-block: 1px solid var(--rule); }
 .door { padding: 36px; text-decoration: none; min-width: 0; }
 .door:hover { background: #ede9de; }
-.research-door { --accent: #285640; border-right: 1px solid var(--rule); }
+.research-door { --accent: #17643d; border-right: 1px solid var(--rule); }
 .writing-door { --accent: #68342f; }
 .door-number { font-size: 11px; letter-spacing: .14em; color: var(--accent); }
 .door h2 { font-size: 28px; letter-spacing: .14em; margin: 20px 0 0; color: var(--accent); }
